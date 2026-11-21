@@ -440,7 +440,7 @@ def do_format(text, lexer=''):
 
     try:
         # Get current file directory for .prettierrc discovery
-        current_file = ct.ed.get_filename()
+        current_file = ct.ed.get_prop(ct.PROP_FN, '')
         cwd = os.path.dirname(current_file) if current_file else None
 
         # Execute Prettier via stdin/stdout
@@ -527,7 +527,7 @@ class Command:
         """Create .prettierrc file in the directory of the current file."""
 
         # Get current file path
-        current_file = ct.ed.get_filename()
+        current_file = ct.ed.get_prop(ct.PROP_FN, '')
 
         # Guard clause: unsaved file (no directory to create .prettierrc in)
         if not current_file:
