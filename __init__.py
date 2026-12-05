@@ -36,6 +36,7 @@ def _start_version_cache():
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
+                encoding='utf-8',
                 startupinfo=_get_hidden_startupinfo()
             )
             print("Prettier: Version check started in background")
@@ -298,6 +299,7 @@ def find_prettier_executable(config):
                 capture_output=True,
                 timeout=3,
                 text=True,
+                encoding='utf-8',
                 startupinfo=_get_hidden_startupinfo()
             )
             if result.returncode == 0:
@@ -450,6 +452,7 @@ def do_format(text, lexer=''):
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            encoding='utf-8',
             cwd=cwd,
             startupinfo=_get_hidden_startupinfo()
         )
